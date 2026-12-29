@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parker Taylor — Mobile Automotive Consulting</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.4);
+      --success-text: #86efac;
+      --error-bg: rgba(248, 113, 113, 0.12);
+      --error-border: rgba(248, 113, 113, 0.4);
+      --error-text: #fca5a5;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.55);
+      --warn-text: #fde68a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px;
+    }
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    .subtitle { color: var(--accent); font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; }
+    .intro { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 20px 0 10px;
+    }
+    .pricing-chart {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .pricing-chart th, .pricing-chart td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .pricing-chart th { color: var(--muted); font-weight: 600; text-align: left; }
+    .price-cell { text-align: right; font-weight: 700; white-space: nowrap; }
+    .sub-note { display: block; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+    .tier-desc { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .transparency-box {
+      background: var(--badge-bg);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+    .transparency-box strong { color: var(--accent); }
+    .conflict-flag {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--warn-text);
+    }
+    .conflict-flag strong { display: block; margin-bottom: 4px; color: #fef08a; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .checkbox-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .checkbox-wrap input[type="checkbox"] {
+      width: auto;
+      margin: 3px 0 0;
+      flex-shrink: 0;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .secondary-btn {
+      margin-top: 14px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .secondary-btn:hover { background: rgba(56, 189, 248, 0.1); }
+    .alert-error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .thank-you-card {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+    .thank-you-card h2 { font-size: 1.2rem; color: var(--success-text); margin-bottom: 8px; }
+    .thank-you-card p { font-size: 0.92rem; color: #e2e8f0; margin-bottom: 10px; }
+    .summary-list {
+      list-style: none;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+    .summary-list li { margin-bottom: 6px; }
+    .summary-list li:last-child { margin-bottom: 0; }
+    .travel-section { margin-top: 24px; }
+    .disclaimer {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Parker Taylor</h1>
+    <div class="subtitle">Mobile Automotive Consulting</div>
+    <p class="intro">
+      10 years as a technician and service writer. Independent repair-order audits, scan &amp; triage guidance, and private-party buyer advocacy.
+    </p>
+
+    <div class="section-title">Services &amp; Pricing</div>
+    <table class="pricing-chart">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th style="text-align: right;">Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Tier 1: Repair Order Review</strong>
+            <span class="tier-desc">Remote estimate audit, parts/labor check, specific questions to put pressure on the shop &amp; negotiate for yourself, and written verdict.</span>
+          </td>
+          <td class="price-cell">$49.99<span class="sub-note">Flat / Prepaid</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Tier 2: Shop vs. DIY Scan &amp; Triage</strong>
+            <span class="tier-desc">Full-system scan, emissions readiness check, live data review, and plain-English DIY vs. shop-diagnostic guidance.</span>
+          </td>
+          <td class="price-cell">$99.99<span class="sub-note">+ travel (below)</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Tier 3: Private-Party Buyer’s Advocate</strong>
+            <span class="tier-desc">Everything in Tier 2 plus in-person meetup accompaniment, market comps check, and accountability. Not a licensed broker—does not negotiate directly on your behalf.</span>
+          </td>
+          <td class="price-cell">$179.99<span class="sub-note">+ travel (below)</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="transparency-box">
+      <strong>Conflict-Free Guarantee:</strong> While I do work for a shop, I <strong>do not</strong> take kickbacks from any business and <strong>will not</strong> recommend my employer due to conflict of interest. Text/email only—no spam calls.
+    </div>
+
+    <div id="form-error" class="alert-error hidden" role="alert"></div>
+
+    <form id="intake-form" action="https://formspree.io/f/xeakvyrk" method="POST">
+      <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+      <input type="hidden" id="conflict_flag_field" name="employer_conflict_flag" value="No" />
+
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required placeholder="John Doe" />
+
+      <label for="contact_method">Best Way to Reach You (Text or Email)</label>
+      <input type="text" id="contact_method" name="contact_method" required placeholder="Phone number for text or email address" />
+
+      <label for="service">What Do You Need Help With?</label>
+      <select id="service" name="service" required>
+        <option value="" disabled selected>Select a service...</option>
+        <option value="Tier 1: Repair Order Review ($49.99)">Tier 1: Repair Order Review — $49.99 flat</option>
+        <option value="Tier 2: Shop vs. DIY Scan & Triage ($99.99 + travel)">Tier 2: Shop vs. DIY Scan &amp; Triage — $99.99 + travel</option>
+        <option value="Tier 3: Private-Party Buyer's Advocate ($179.99 + travel)">Tier 3: Private-Party Buyer’s Advocate — $179.99 + travel</option>
+      </select>
+
+      <label for="vehicle">Vehicle (Year / Make / Model / Mileage)</label>
+      <input type="text" id="vehicle" name="vehicle" required placeholder="e.g., 2016 Honda Accord, 112k miles" />
+
+      <label for="location">Vehicle Location / Desired Meeting Place</label>
+      <input type="text" id="location" name="location" required placeholder="Street, landmark, or city (public daylight locations preferred)" />
+
+      <div id="conflict-flag" class="conflict-flag hidden" role="status" aria-live="polite">
+        <strong>Conflict-of-Interest Flag: Friendly Automotive (Buford)</strong>
+        It looks like this vehicle or quote is at Friendly Automotive (4840 Newton Terrace NE, Buford), where I am currently employed. To maintain strict independence and avoid any conflict of interest, I cannot perform an independent audit or on-site review on vehicles at my employer. This flag will be attached to your submission if you proceed, or you can update the location above.
+      </div>
+
+      <label for="details">Tell Me What's Going On</label>
+      <textarea id="details" name="details" rows="4" required placeholder="Warning lights, repair quote amount, listing link, or questions..."></textarea>
+
+      <label class="checkbox-wrap">
+        <input type="checkbox" id="terms" name="terms_agreed" value="Yes" required />
+        <span>I understand this is an independent advisory/scan assessment (not a mechanical warranty, safety guarantee, or licensed broker negotiation service), and that private-party meetups take place in well-lit public areas during daylight hours.</span>
+      </label>
+
+      <button type="submit" id="submit-btn">Send Request</button>
+    </form>
+
+    <div id="thank-you-state" class="thank-you-card hidden" aria-live="polite">
+      <h2>Request Received</h2>
+      <p>Thanks for reaching out—your intake details have been sent privately to Parker. Expect a reply by text or email.</p>
+      <div id="thank-you-conflict-note" class="conflict-flag hidden">
+        <strong>Flagged for Conflict Review:</strong> Your submission matched Friendly Automotive (4840 Newton Terrace NE, Buford). Parker will follow up to confirm recusal/next steps.
+      </div>
+      <ul class="summary-list" id="submission-summary"></ul>
+      <button type="button" class="secondary-btn" id="reset-form-btn">Submit Another Request</button>
+    </div>
+
+    <div class="travel-section" id="travel-costs">
+      <div class="section-title">Mobile Travel Costs (One-Way from Braselton)</div>
+      <table class="pricing-chart">
+        <tbody>
+          <tr>
+            <td>0–10 miles</td>
+            <td class="price-cell">$0 (Included)</td>
+          </tr>
+          <tr>
+            <td>11–20 miles</td>
+            <td class="price-cell">$25 flat</td>
+          </tr>
+          <tr>
+            <td>21–30 miles</td>
+            <td class="price-cell">$45 flat</td>
+          </tr>
+          <tr>
+            <td>31–45 miles</td>
+            <td class="price-cell">$65 flat</td>
+          </tr>
+          <tr>
+            <td>45+ miles</td>
+            <td class="price-cell">Custom quote</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="disclaimer">
+        <strong>Deposit &amp; Scope Policy:</strong> Mobile appointments require a $25 hold deposit applied toward your total (forfeited for no-shows or cancellations under 2 hours). Remote repair order reviews are prepaid prior to report delivery. Parker Taylor does not handle buyer cash, act as escrow, negotiate directly as a broker, or provide warranties on future vehicle performance.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('intake-form');
+      const locationInput = document.getElementById('location');
+      const detailsInput = document.getElementById('details');
+      const conflictBanner = document.getElementById('conflict-flag');
+      const conflictField = document.getElementById('conflict_flag_field');
+      const thankYouConflictNote = document.getElementById('thank-you-conflict-note');
+      const submitBtn = document.getElementById('submit-btn');
+      const errorBox = document.getElementById('form-error');
+      const thankYouCard = document.getElementById('thank-you-state');
+      const summaryList = document.getElementById('submission-summary');
+      const resetBtn = document.getElementById('reset-form-btn');
+
+      function normalize(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function isEmployerConflict() {
+        const combined = normalize(`${locationInput.value} ${detailsInput.value}`);
+        const patterns = [
+          /\bfriendly\s+automotive\b/,
+          /\bfriendly\s+auto\b/,
+          /\b4840\s+newton\b/,
+          /\bnewton\s+terrace\b/
+        ];
+        return patterns.some((rx) => rx.test(combined));
+      }
+
+      function syncConflictFlag() {
+        const flagged = isEmployerConflict();
+        conflictBanner.classList.toggle('hidden', !flagged);
+        conflictField.value = flagged ? 'FLAGGED: Friendly Automotive (4840 Newton Terrace NE, Buford)' : 'No';
+        return flagged;
+      }
+
+      locationInput.addEventListener('input', syncConflictFlag);
+      detailsInput.addEventListener('input', syncConflictFlag);
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.remove('hidden');
+      }
+
+      function hideError() {
+        errorBox.textContent = '';
+        errorBox.classList.add('hidden');
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        hideError();
+
+        const flagged = syncConflictFlag();
+        const formData = new FormData(form);
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (!response.ok) {
+            throw new Error('Submission failed');
+          }
+
+          const fields = [
+            ['Name', formData.get('name')],
+            ['Contact', formData.get('contact_method')],
+            ['Service', formData.get('service')],
+            ['Vehicle', formData.get('vehicle')],
+            ['Location', formData.get('location')],
+            ['Conflict Flag', formData.get('employer_conflict_flag')]
+          ];
+
+          summaryList.innerHTML = fields
+            .map(([label, val]) => `<li><strong>${label}:</strong> ${String(val || '').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</li>`)
+            .join('');
+
+          thankYouConflictNote.classList.toggle('hidden', !flagged);
+          form.classList.add('hidden');
+          thankYouCard.classList.remove('hidden');
+          thankYouCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (err) {
+          showError('Could not send your request right now. Please try again or text/email Parker directly.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Request';
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        hideError();
+        syncConflictFlag();
+        thankYouConflictNote.classList.add('hidden');
+        thankYouCard.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
+```[cite: 1]
+
+```
